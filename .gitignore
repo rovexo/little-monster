@@ -3,3 +3,4 @@ test-results/
 playwright-report/
 packages/
 .DS_Store
+store/chrome/*.zip
