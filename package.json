@@ -1,0 +1,34 @@
+{
+    "name": "little-monster",
+    "version": "1.0.0",
+    "description": "A little monster that lives on your web page. It walks on your headings, swings from your boxes and steals the mouse pointer.",
+    "license": "MIT",
+    "type": "module",
+    "main": "dist/little-monster.js",
+    "files": [
+        "dist",
+        "src"
+    ],
+    "homepage": "https://www.cbx-configurator.com/en/little-monster",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/rovexo/little-monster.git"
+    },
+    "keywords": [
+        "pet",
+        "mascot",
+        "animation",
+        "web animations",
+        "easter egg",
+        "no dependencies"
+    ],
+    "scripts": {
+        "build": "node tools/build.mjs",
+        "test": "playwright test",
+        "package": "npm run build && node tools/package.mjs"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.50.0",
+        "esbuild": "^0.25.0"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "manifest_version": 3,
+    "name": "Little Monster",
+    "version": "1.0.0",
+    "description": "Lets a little monster loose on the page you are looking at. It walks on the headings, breaks pictures and steals your pointer.",
+    "homepage_url": "https://www.cbx-configurator.com/en/little-monster",
+    "minimum_chrome_version": "111",
+    "permissions": ["activeTab", "scripting"],
+    "action": { "default_popup": "popup.html", "default_title": "Little Monster" },
+    "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

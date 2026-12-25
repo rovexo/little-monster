@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; }
+body { width: 268px; margin: 0; padding: 14px; font: 14px/1.45 system-ui, sans-serif; background: Canvas; color: CanvasText; }
+header { display: flex; align-items: center; gap: 10px; }
+h1 { margin: 0; font-size: 17px; }
+p { margin: 10px 0; }
+#tricks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#tricks[hidden] { display: none; }
+button { padding: 9px 8px; border: 1px solid color-mix(in srgb, CanvasText 22%, transparent); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+button:hover { background: #5B6CF6; border-color: #5B6CF6; color: #fff; }
+button:focus-visible, a:focus-visible { outline: 2px solid #5B6CF6; outline-offset: 2px; }
+#home { grid-column: 1 / -1; }
+footer { margin-top: 12px; font-size: 13px; }
+a { color: light-dark(#3B49C9, #A9B3FF); }

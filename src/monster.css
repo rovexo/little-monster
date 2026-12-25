@@ -1,0 +1,534 @@
+.monster-layer{position:absolute;z-index:25;top:0;left:0;width:100%;overflow:clip;pointer-events:none}
+.monster{position:absolute;top:0;left:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.monster[hidden]{display:none}
+.monster svg{position:absolute;left:-28px;top:-54px;overflow:visible;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+.monster{z-index:3}.monster:is([data-state=held],[data-state=grip],[data-state=tug]){z-index:4}.monster[data-state=held] svg{cursor:grabbing}
+.monster g,.monster path{transform-box:view-box}
+.m-all{transform:scaleX(var(--face,1));transform-origin:32px 62px}
+.m-body{transform-origin:32px 56px}
+.m-fur{fill:#5B6CF6}.m-belly{fill:#BFC8FF}.m-horn{fill:#FFC95C}
+.m-leg path,.m-arm path{fill:none;stroke:#4354DB;stroke-width:5;stroke-linecap:round}.m-leg ellipse,.m-arm circle{fill:#4354DB}
+.m-leg{transform-origin:32px 46px}.m-arm-a{transform-origin:14px 36px}.m-arm-b{transform-origin:50px 36px}
+.m-white{fill:#FFF}.m-pupils{fill:#12161C;transition:transform .25s}.m-spark{fill:#FFF}
+.m-lids{fill:#4354DB;transform:scaleY(0);transform-origin:32px 17px}
+.m-gaze{transform:translate(calc(var(--gx,0)*1px),calc(var(--gy,0)*1px));transition:transform .18s ease-out}
+.m-brows{fill:none;stroke:#12161C;stroke-width:3.2;stroke-linecap:round;opacity:0}
+.m-smile,.m-grim{fill:none;stroke:#12161C;stroke-width:2;stroke-linecap:round}.m-tooth{fill:#FFF}
+.m-shout{fill:#12161C}.m-shout,.m-grim,.m-sweat,.m-dust{opacity:0}
+.m-shut{fill:none;stroke:#12161C;stroke-width:2.4;stroke-linecap:round;opacity:0}
+.m-sweat{fill:#7CC4FF}.m-dust{fill:#A9AFB8}
+@keyframes m-blink{0%,94%,100%{transform:scaleY(0)}96.5%,97.5%{transform:scaleY(1.9)}}
+
+.monster:is([data-state=stomp],[data-state=flee]){--cycle:.4s}
+.monster:is([data-state=walk],[data-state=stomp],[data-state=flee]) .m-leg-a{animation:m-step var(--cycle,.56s) linear infinite}
+.monster:is([data-state=walk],[data-state=stomp],[data-state=flee]) .m-leg-b{animation:m-step var(--cycle,.56s) linear calc(var(--cycle,.56s) / -2) infinite}
+.monster:is([data-state=walk],[data-state=stomp],[data-state=flee]) .m-body{animation:m-gait var(--cycle,.56s) ease-in-out infinite}
+.monster:is([data-state=walk],[data-state=stomp],[data-state=flee]) .m-arm-a{animation:m-arms var(--cycle,.56s) ease-in-out calc(var(--cycle,.56s) / -2) infinite}
+.monster:is([data-state=walk],[data-state=stomp],[data-state=flee]) .m-arm-b{animation:m-arms var(--cycle,.56s) ease-in-out infinite}
+@keyframes m-gait{0%,50%,100%{transform:translateY(1.2px) rotate(-1deg)}25%{transform:translateY(-1.6px) rotate(.6deg)}75%{transform:translateY(-1.6px) rotate(-.6deg) translateX(.4px)}}
+@keyframes m-arms{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(18deg)}}
+.monster:is([data-state=walk],[data-state=stomp],[data-state=flee]) .m-pupils{transform:translateX(1.5px)}
+@keyframes m-step{0%{transform:translateX(5px) rotate(-5deg)}8%{transform:translateX(4.3px)}58%{transform:translateX(-5px)}66%{transform:translate(-4.4px,-1.8px) rotate(9deg)}82%{transform:translate(.8px,-4.2px) rotate(3deg)}94%{transform:translate(4.6px,-.8px) rotate(-6deg)}100%{transform:translateX(5px) rotate(-5deg)}}
+@keyframes m-bob{from{transform:translateY(1px) rotate(-1.5deg)}to{transform:translateY(-1.5px) rotate(1.5deg)}}
+@keyframes m-swing{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+
+.monster[data-state=look] .m-pupils{animation:m-look 2s ease-in-out infinite}
+.monster[data-state=look] .m-body{animation:m-breathe 1s ease-in-out infinite alternate}
+@keyframes m-look{0%,100%{transform:translateX(-3px)}40%,60%{transform:translate(2.5px,-2px)}}
+@keyframes m-breathe{to{transform:scale(1.02,.97)}}
+.monster[data-state=wave] .m-arm-b{animation:m-wave .28s ease-in-out infinite alternate}
+.monster[data-state=wave] .m-body{animation:m-breathe .56s ease-in-out infinite alternate}
+@keyframes m-wave{from{transform:rotate(-118deg)}to{transform:rotate(-152deg)}}
+.monster:is([data-state=game],[data-state=read],[data-state=nap],[data-state=drowsy]) .m-all{transform:scaleX(var(--face,1)) translateY(9px)}
+.monster:is([data-state=game],[data-state=read],[data-state=drowsy],[data-state=wake],[data-state=look],[data-state|=stow]) .m-all{transition:transform .4s ease-in-out}
+.monster:is([data-state=game],[data-state=read],[data-state=nap]) .m-leg-a{animation:m-kick .9s ease-in-out infinite alternate}
+.monster:is([data-state=game],[data-state=read],[data-state=nap]) .m-leg-b{animation:m-kick .9s ease-in-out infinite alternate-reverse}
+.monster:is([data-state=game],[data-state=read],[data-state=nap]) .m-body{animation:m-sway 1.8s ease-in-out infinite alternate}
+.monster:is([data-state=game],[data-state=read]) .m-arm-a{transform:rotate(-52deg)}.monster:is([data-state=game],[data-state=read]) .m-arm-b{opacity:0}
+.m-prop,.m-zzz{opacity:0}.m-prop{transition:opacity .35s}.m-prop [class^=m-thumb]{fill:#4354DB}.m-screen{fill:#7CF5D0}
+.monster[data-state=game] .m-gadget,.monster[data-state=read] .m-book{opacity:1}
+.monster[data-state=game] .m-screen{animation:m-screen 1.1s steps(1) infinite}
+.monster[data-state=game] .m-thumb-a{animation:m-thumb .23s ease-in-out infinite alternate}.monster[data-state=game] .m-thumb-b{animation:m-thumb .17s ease-in-out infinite alternate-reverse}
+.monster[data-state=game] .m-pupils{animation:m-play 1.7s ease-in-out infinite}
+.monster[data-state=game] .m-body{animation:m-excited 2.6s ease-in-out infinite}
+.monster[data-state=read] .m-pupils{animation:m-lines 1.5s linear infinite}
+.monster[data-state=read] .m-page{animation:m-page 4.5s ease-in-out infinite;transform-origin:32px 43px}
+@keyframes m-screen{0%{fill:#7CF5D0}25%{fill:#7CC4FF}45%{fill:#FFC95C}60%{fill:#7CF5D0}80%{fill:#FF9ECF}}
+@keyframes m-thumb{from{transform:translate(1px,1px)}to{transform:translate(2.2px,-3px)}}
+@keyframes m-play{0%,100%{transform:translate(-1.5px,4px)}50%{transform:translate(1.5px,3.5px)}}
+@keyframes m-excited{0%,55%,100%{transform:rotate(-2deg)}25%{transform:rotate(3deg)}65%,75%{transform:translateY(-3px) rotate(-4deg)}70%,80%{transform:rotate(4deg)}}
+@keyframes m-lines{0%{transform:translate(-2px,3.5px)}85%{transform:translate(2px,3.5px)}100%{transform:translate(-2px,3.5px)}}
+@keyframes m-page{0%,72%{opacity:0;transform:scaleX(1)}74%{opacity:1;transform:scaleX(1)}92%{opacity:1;transform:scaleX(-1)}94%,100%{opacity:0;transform:scaleX(-1)}}
+.m-page{opacity:0}
+.monster:is([data-state=nap],[data-state=crash]) :is(.m-eyes,.m-lids){opacity:0}.monster:is([data-state=nap],[data-state=crash]) .m-shut{opacity:1}
+.monster[data-state=nap] .m-leg{animation:none}
+.m-flat{fill:none;stroke:#12161C;stroke-width:2;stroke-linecap:round;opacity:0}
+.monster[data-state=bored] :is(.m-tooth,.m-smile){opacity:0}.monster[data-state=bored] .m-flat{opacity:1}
+.monster[data-state=bored] .m-body{animation:m-sigh 3s ease-in-out both}
+.monster[data-state=bored] .m-lids{animation:m-bored-lids 3s ease-in-out both}
+.monster[data-state=bored] .m-pupils{animation:m-roll 3s ease-in-out both}
+.monster[data-state=bored] .m-leg-b{animation:m-tap .26s ease-in-out .3s 7 alternate both}
+@keyframes m-sigh{0%{transform:none}14%{transform:scale(.97,1.04)}32%,78%{transform:translateY(2px) scale(1.05,.94) rotate(-3deg)}100%{transform:none}}
+@keyframes m-bored-lids{0%{transform:scaleY(0)}15%,80%{transform:scaleY(.95)}92%,100%{transform:scaleY(0)}}
+@keyframes m-roll{0%{transform:none}20%,34%{transform:translate(-3px,2.5px)}50%,64%{transform:translate(3px,2.5px)}78%{transform:translate(1px,2.5px)}92%,100%{transform:translate(2px,-2.5px)}}
+.monster:is([data-state|=fetch],[data-state|=stow]) .m-lids{animation:none}
+.monster[data-state|=fetch] .m-body{animation:m-reach 1.3s ease-in-out both}.monster[data-state|=stow] .m-body{animation:m-reach .9s ease-in-out both reverse}
+.monster[data-state|=fetch] .m-arm-a{animation:m-behind 1.3s ease-in-out both}.monster[data-state|=stow] .m-arm-a{animation:m-behind .9s ease-in-out both reverse}
+.monster[data-state|=fetch] .m-arm-b{animation:m-eyes-off 1.3s linear both}.monster[data-state|=stow] .m-arm-b{animation:m-eyes-off .9s linear both reverse}
+.monster[data-state|=fetch] .m-pupils{animation:m-glance 1.3s ease-in-out both}.monster[data-state|=stow] .m-pupils{animation:m-glance .9s ease-in-out both reverse}
+.monster[data-state=fetch-game] .m-gadget,.monster[data-state=fetch-read] .m-book{animation:m-out 1.3s ease-in-out both;transform-origin:32px 48px}
+.monster[data-state=stow-game] .m-gadget,.monster[data-state=stow-read] .m-book{animation:m-out .9s ease-in-out both reverse;transform-origin:32px 48px}
+@keyframes m-reach{0%{transform:none}25%,45%{transform:rotate(7deg)}70%{transform:rotate(-4deg) translateY(-1px)}100%{transform:none}}
+@keyframes m-behind{0%{transform:none}25%,42%{transform:rotate(-34deg)}62%{transform:rotate(34deg)}100%{transform:rotate(-52deg)}}
+@keyframes m-glance{0%,100%{transform:translateY(3px)}22%,60%{transform:translate(-3.5px,2px)}}
+@keyframes m-out{0%,42%{opacity:0;transform:translate(-22px,-1px) rotate(-70deg) scale(.1)}46%{opacity:1}64%{opacity:1;transform:translate(-31px,-7px) rotate(-38deg) scale(.75)}100%{opacity:1;transform:none}}
+.monster:is([data-state=yawn],[data-state=drowsy],[data-state=wake]) .m-tooth,.monster:is([data-state=yawn],[data-state=wake]) .m-smile{opacity:0}
+.monster[data-state=yawn] .m-body{animation:m-yawn 2s ease-in-out both}
+.monster[data-state=yawn] .m-shout{opacity:1;animation:m-gape 2s ease-in-out both;transform-origin:32px 37px}
+.monster[data-state=yawn] .m-lids{animation:m-yawn-lids 2s ease-in-out both}
+.monster[data-state=yawn] .m-arm-b{animation:m-yawn-arm 2s ease-in-out both}
+@keyframes m-yawn{0%{transform:none}45%,65%{transform:rotate(-6deg) scale(.96,1.07)}100%{transform:none}}
+@keyframes m-gape{0%,100%{transform:scale(.4,.2)}45%,65%{transform:scale(1.7,1.5)}}
+@keyframes m-yawn-lids{0%{transform:scaleY(0)}45%,65%{transform:scaleY(1.15)}100%{transform:scaleY(.55)}}
+@keyframes m-yawn-arm{0%,100%{transform:none}45%,65%{transform:rotate(-135deg)}}
+.monster[data-state=drowsy] .m-body{animation:m-nod 4.6s ease-in-out both}
+.monster[data-state=drowsy] .m-lids{animation:m-heavy 4.6s ease-in-out both}
+.monster[data-state=drowsy] .m-eyes{animation:m-eyes-off 4.6s linear both}
+.monster[data-state=drowsy] .m-shut{animation:m-eyes-on 4.6s linear both}
+.monster[data-state=drowsy] .m-smile{animation:m-eyes-off 4.6s linear both}
+.monster[data-state=drowsy] .m-pupils{transform:translateY(3px)}
+@keyframes m-nod{0%{transform:none}28%{transform:rotate(-8deg) translateY(1px)}33%{transform:rotate(2deg)}42%{transform:none}68%{transform:rotate(-10deg) translateY(1.5px)}73%{transform:rotate(-2deg)}100%{transform:rotate(-9deg) scale(1.02,.96)}}
+@keyframes m-heavy{0%{opacity:1;transform:scaleY(.55)}28%{transform:scaleY(1.5)}33%{transform:scaleY(.3)}42%{transform:scaleY(.7)}68%{transform:scaleY(1.6)}73%{transform:scaleY(.85)}92%{opacity:1;transform:scaleY(1.8)}100%{opacity:0;transform:scaleY(1.8)}}
+@keyframes m-eyes-off{0%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes m-eyes-on{0%,90%{opacity:0}96%,100%{opacity:1}}
+.monster[data-state=wake] .m-body{animation:m-stretch 2s ease-in-out both}
+.monster[data-state=wake] .m-arm-a{animation:m-stretch-a 2s ease-in-out both}.monster[data-state=wake] .m-arm-b{animation:m-stretch-b 2s ease-in-out both}
+.monster[data-state=wake] .m-lids{animation:m-open 2s ease-in-out both}
+.monster[data-state=wake] .m-shut{animation:m-shut-out 2s linear both}
+.monster[data-state=wake] .m-eyes{animation:m-eyes-in 2s linear both}
+.monster[data-state=wake] .m-shout{opacity:1;animation:m-gape 2s ease-in-out both;transform-origin:32px 37px}
+@keyframes m-stretch{0%{transform:rotate(-9deg) scale(1.02,.96)}50%,68%{transform:rotate(3deg) scale(.92,1.12)}100%{transform:none}}
+@keyframes m-stretch-a{0%,100%{transform:none}50%,68%{transform:rotate(142deg)}}
+@keyframes m-stretch-b{0%,100%{transform:none}50%,68%{transform:rotate(-142deg)}}
+@keyframes m-open{0%,66%{opacity:0;transform:scaleY(1.8)}70%{opacity:1;transform:scaleY(1.5)}84%{transform:scaleY(.5)}90%{transform:scaleY(1.3)}100%{transform:scaleY(0)}}
+@keyframes m-shut-out{0%,66%{opacity:1}70%,100%{opacity:0}}
+@keyframes m-eyes-in{0%,66%{opacity:0}70%,100%{opacity:1}}
+.monster[data-state=nap] .m-body{animation:m-sleep 1.9s ease-in-out infinite alternate}
+.monster[data-state=nap] .m-tooth,.monster[data-state=nap] .m-smile{opacity:0}.monster[data-state=nap] .m-shout{opacity:1;animation:m-snore 1.9s ease-in-out infinite alternate;transform-origin:32px 38px}
+@keyframes m-sleep{from{transform:rotate(-9deg) scale(1.02,.96)}to{transform:rotate(-7deg) scale(1,1.03)}}
+@keyframes m-snore{from{transform:scale(.45)}to{transform:scale(.8)}}
+.monster[data-state=nap] .m-zzz{opacity:1}.m-zzz text{font:800 13px/1 system-ui,sans-serif;fill:#5B6CF6;animation:m-zzz 3s linear 1.2s infinite both}.m-zzz text:nth-child(2){animation-delay:2.2s}.m-zzz text:nth-child(3){animation-delay:3.2s}
+.m-zzz{display:none}.monster[data-state=nap] .m-zzz{display:inline}
+@keyframes m-zzz{0%{opacity:0;transform:none}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(15px,-26px)}}
+
+/* Two more walks: a waddle from one foot to the other, and a skip. */
+.monster[data-state=walk][data-gait=waddle] .m-all{animation:m-waddle .42s ease-in-out infinite alternate}
+.monster[data-state=walk][data-gait=waddle] .m-leg-a{animation:m-foot .84s ease-in-out infinite}.monster[data-state=walk][data-gait=waddle] .m-leg-b{animation:m-foot .84s ease-in-out -.42s infinite}
+.monster[data-state=walk][data-gait=waddle] .m-body{animation:none}
+.monster[data-state=walk][data-gait=waddle] .m-arm-a{animation:none;transform:rotate(38deg)}.monster[data-state=walk][data-gait=waddle] .m-arm-b{animation:none;transform:rotate(-38deg)}
+@keyframes m-waddle{from{transform:scaleX(var(--face,1)) rotate(-9deg)}to{transform:scaleX(var(--face,1)) rotate(9deg)}}
+@keyframes m-foot{0%,50%,100%{transform:translate(0,0)}75%{transform:translate(2px,-5px)}}
+.monster[data-state=walk][data-gait=skip] .m-all{animation:m-skip .52s infinite}
+.monster[data-state=walk][data-gait=skip] .m-body{animation:m-skip-body .52s infinite}
+.monster[data-state=walk][data-gait=skip] .m-leg-a{animation:m-skip-leg .52s infinite}.monster[data-state=walk][data-gait=skip] .m-leg-b{animation:m-skip-leg .52s infinite reverse}
+.monster[data-state=walk][data-gait=skip] .m-arm-a{animation:m-skip-a .52s ease-in-out infinite}.monster[data-state=walk][data-gait=skip] .m-arm-b{animation:m-skip-b .52s ease-in-out infinite}
+@keyframes m-skip{0%,16%,100%{transform:scaleX(var(--face,1));animation-timing-function:cubic-bezier(.2,.6,.4,1)}56%{transform:scaleX(var(--face,1)) translateY(-11px) rotate(4deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}}
+@keyframes m-skip-body{0%,100%{transform:translateY(3px) scale(1.07,.9)}22%,80%{transform:scale(.97,1.05)}50%{transform:none}}
+@keyframes m-skip-leg{0%,100%{transform:none}50%{transform:translate(4px,-3px) rotate(-14deg)}}
+@keyframes m-skip-a{0%,100%{transform:rotate(8deg)}50%{transform:rotate(78deg)}}
+@keyframes m-skip-b{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-78deg)}}
+@keyframes m-kick{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes m-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+.monster[data-state=crouch] .m-body{transform:translateY(5px) scale(1.07,.88);transition:transform .16s}
+.monster[data-state=jump] .m-body{transform:scale(calc(1 - var(--stretch,0)*.7),calc(1 + var(--stretch,0)))}
+.monster[data-state=jump] .m-arm-a{transform:rotate(calc(85deg + var(--air,0)*42deg))}.monster[data-state=jump] .m-arm-b{transform:rotate(calc(-85deg - var(--air,0)*42deg))}
+.monster[data-state=fall] .m-arm-a{transform:rotate(112deg)}
+.monster[data-state=fall] .m-arm-b{transform:rotate(-112deg)}
+.monster[data-state=jump] .m-leg-a{transform:translateY(calc(var(--air,0)*3px - 1px)) rotate(calc(9deg - var(--air,0)*9deg))}.monster[data-state=jump] .m-leg-b{transform:translateY(calc(var(--air,0)*2px - 1px)) rotate(calc(-9deg + var(--air,0)*9deg))}
+.monster[data-state=land] .m-body{animation:m-land .43s ease-out both}
+.monster[data-state=land] .m-arm-a{animation:m-land-a .43s ease-out both}.monster[data-state=land] .m-arm-b{animation:m-land-b .43s ease-out both}
+.monster[data-state=land]:not([data-on]) .m-puff{opacity:.55}
+.monster[data-state=land] .m-puff circle{animation:m-puff .5s ease-out both;transform-box:fill-box;transform-origin:center}.monster[data-state=land] .m-puff circle:nth-child(-n+4){visibility:hidden}
+@keyframes m-land{0%{transform:scale(.95,1.07)}26%{transform:translateY(calc(var(--impact,1)*7px)) scale(calc(1 + var(--impact,1)*.17),calc(1 - var(--impact,1)*.24))}58%{transform:translateY(-2px) scale(.95,1.06)}80%{transform:translateY(1px) scale(1.03,.97)}100%{transform:none}}
+@keyframes m-land-a{0%{transform:rotate(125deg)}30%{transform:rotate(-12deg)}60%{transform:rotate(34deg)}100%{transform:none}}
+@keyframes m-land-b{0%{transform:rotate(-125deg)}30%{transform:rotate(12deg)}60%{transform:rotate(-34deg)}100%{transform:none}}
+
+.monster[data-state=held] .m-arm-a{animation:m-flail-a .17s linear infinite alternate}
+.monster[data-state=held] .m-arm-b{animation:m-flail-b .15s linear infinite alternate}
+.monster[data-state=held] .m-leg-a{animation:m-kick-hard .14s linear infinite alternate}
+.monster[data-state=held] .m-leg-b{animation:m-kick-hard .16s linear infinite alternate-reverse}
+.monster[data-state=held] .m-body{animation:m-wriggle .24s ease-in-out infinite alternate}
+.monster[data-state=held] .m-pupils{animation:m-panic .4s steps(2) infinite}
+@keyframes m-flail-a{from{transform:rotate(60deg)}to{transform:rotate(135deg)}}
+@keyframes m-flail-b{from{transform:rotate(-60deg)}to{transform:rotate(-135deg)}}
+@keyframes m-kick-hard{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes m-wriggle{from{transform:rotate(-7deg) scaleX(.96)}to{transform:rotate(7deg) scaleX(1.03)}}
+@keyframes m-panic{from{transform:translate(-2px,-1px)}to{transform:translate(2px,1px)}}
+.monster:is([data-state=held],[data-state=fall]) :is(.m-smile,.m-tooth){opacity:0}
+.monster:is([data-state=held],[data-state=fall]) .m-shout{opacity:1}
+.monster:is([data-state=held],[data-state=fall]) .m-lids{animation:none}
+.monster[data-state=held] .m-sweat{animation:m-sweat .5s ease-out infinite}
+@keyframes m-sweat{from{opacity:1;transform:translateY(3px)}to{opacity:0;transform:translateY(-7px)}}
+
+.monster[data-state=brush] .m-arm-a{animation:m-brush-a .2s ease-in-out infinite alternate}
+.monster[data-state=brush] .m-arm-b{animation:m-brush-b .2s ease-in-out .1s infinite alternate}
+.monster[data-state=brush] .m-body{animation:m-shake .13s linear infinite alternate}
+.monster[data-state=brush] .m-pupils{transform:translateY(3.5px)}
+.monster[data-state=brush] .m-dust circle{animation:m-dust .7s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.monster[data-state=brush] .m-dust{opacity:1}.m-dust circle:nth-child(2){animation-delay:.2s!important}.m-dust circle:nth-child(3){animation-delay:.35s!important}.m-dust circle:nth-child(4){animation-delay:.5s!important}
+@keyframes m-brush-a{from{transform:rotate(-38deg)}to{transform:rotate(-78deg)}}
+@keyframes m-brush-b{from{transform:rotate(38deg)}to{transform:rotate(78deg)}}
+@keyframes m-shake{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes m-dust{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:translateY(-9px) scale(1.7)}}
+
+.monster:is([data-state=peek],[data-state=glare],[data-state=curse],[data-state=stomp],[data-state=pilot]) .m-brows,.monster:is([data-state=peek],[data-state=glare],[data-state=curse],[data-state=stomp],[data-state=pilot]) .m-grim{opacity:1}
+.monster:is([data-state=peek],[data-state=glare],[data-state=curse],[data-state=stomp],[data-state=pilot]) :is(.m-smile,.m-tooth){opacity:0}
+.monster:is([data-state=peek],[data-state=glare],[data-state=curse],[data-state=stomp],[data-state=pilot]) .m-lids{animation:none;transform:scaleY(.62)}
+.monster[data-state=peek] .m-body{animation:m-sneak .5s ease-in-out infinite alternate}
+.monster[data-state=peek] .m-pupils{transform:translateX(2.5px)}
+@keyframes m-sneak{from{transform:translateY(2px) scaleY(.94)}to{transform:translateY(0)}}
+.monster[data-state=glare] .m-arm-a{transform:rotate(-58deg)}.monster[data-state=glare] .m-arm-b{transform:rotate(58deg)}
+.monster[data-state=glare] .m-leg-b{animation:m-tap .3s ease-in-out infinite alternate}
+@keyframes m-tap{from{transform:none}to{transform:rotate(-9deg) translateY(-2px)}}
+.m-puff{fill:#A9AFB8;opacity:0}
+.monster:is([data-state=crash],[data-state=down]) .m-puff{opacity:1}
+.monster:is([data-state=crash],[data-state=down]) .m-puff circle{animation:m-puff 1.1s ease-out both;transform-box:fill-box;transform-origin:center}
+.m-puff circle:nth-child(1){--x:-30px;--y:-9px}.m-puff circle:nth-child(2){--x:30px;--y:-11px}.m-puff circle:nth-child(3){--x:-17px;--y:-20px}.m-puff circle:nth-child(4){--x:19px;--y:-17px}.m-puff circle:nth-child(5){--x:-42px;--y:-3px}.m-puff circle:nth-child(6){--x:40px;--y:-4px}
+@keyframes m-puff{from{opacity:.95;transform:scale(.6)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(2.6)}}
+.monster[data-state=crash] .m-body{transform:translateY(11px) scale(1.28,.6)}
+.monster[data-state=down] .m-all{transform:scaleX(var(--face,1)) translateY(-17px) rotate(-92deg);transition:transform .32s cubic-bezier(.5,0,.8,.6)}
+.monster[data-state=down] .m-lids{animation:none;transform:scaleY(.8)}
+.monster[data-state=down] .m-pupils{animation:m-dizzy .55s linear infinite}
+.monster[data-state=down] .m-leg-a{animation:m-kick .5s ease-in-out infinite alternate}
+.monster:is([data-state=crash],[data-state=down]) :is(.m-smile,.m-tooth){opacity:0}
+.monster:is([data-state=crash],[data-state=down]) .m-grim{opacity:1}
+@keyframes m-dizzy{0%,100%{transform:translate(0,2px)}25%{transform:translate(2px,0)}50%{transform:translate(0,-2px)}75%{transform:translate(-2px,0)}}
+.monster[data-state=curse] .m-all{transition:transform .25s ease-out}
+.monster[data-state=curse] .m-body{animation:m-shake .09s linear infinite alternate}
+.monster[data-state=curse] .m-arm-a{animation:m-fist-a .16s linear infinite alternate}
+.monster[data-state=curse] .m-arm-b{animation:m-fist-b .16s linear infinite alternate}
+@keyframes m-fist-a{from{transform:rotate(112deg)}to{transform:rotate(138deg)}}
+@keyframes m-fist-b{from{transform:rotate(-138deg)}to{transform:rotate(-112deg)}}
+.monster[data-state=stomp] :is(.m-leg,.m-arm){animation-duration:.32s}
+.monster-words{display:none;position:absolute;left:var(--shift,0px);bottom:64px;padding:5px 12px 6px;border:2px solid #12161C;border-radius:16px;background:#FFF;color:#C62828;font:800 17px/1.2 system-ui,sans-serif;letter-spacing:1.5px;white-space:nowrap;transform:translateX(-50%)}
+.monster-words::after{content:"";position:absolute;left:calc(50% - var(--shift,0px) - 5px);bottom:-7px;width:10px;height:10px;border:solid #12161C;border-width:0 2px 2px 0;background:#FFF;transform:rotate(45deg)}
+.monster[data-state=curse] .monster-words{display:block;animation:m-words .3s .2s cubic-bezier(.3,1.6,.6,1) both,m-rattle .14s .5s linear infinite alternate}
+@keyframes m-words{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes m-rattle{from{transform:translateX(-50%) rotate(-2deg)}to{transform:translateX(-50%) rotate(2deg)}}
+
+/* A kiss for the visitor. */
+.m-cheeks{fill:#FF8FB1;opacity:0}.m-heart{fill:#F0406C;opacity:0}.m-goggles{opacity:0}.m-goggles circle{fill:rgba(190,230,255,.28);stroke:#8A5A34;stroke-width:2.6}
+.monster[data-state=kiss] .m-cheeks{animation:m-blush 3.6s ease-in-out both}
+.monster[data-state=kiss] .m-body{animation:m-coy 3.6s ease-in-out both}
+.monster[data-state=kiss] .m-eyes{animation:m-big 3.6s ease-in-out both;transform-origin:32px 26px}
+.monster[data-state=kiss] .m-pupils{animation:m-adore 3.6s ease-in-out both;transform-origin:32px 26px}
+.monster[data-state=kiss] .m-lids{animation:m-flutter 3.6s ease-in-out both;transform-origin:32px 15.5px}
+.monster[data-state=kiss] .m-arm-b{animation:m-blow 3.6s ease-in-out both}
+.monster[data-state=kiss] .m-shout{animation:m-pucker 3.6s linear both;transform-origin:32px 38px}
+.monster[data-state=kiss] :is(.m-smile,.m-tooth){animation:m-unsmile 3.6s linear both}
+.monster[data-state=kiss] .m-heart{animation:m-heart 3.6s ease-out both;transform-origin:44px 28px}
+@keyframes m-blush{0%{opacity:0}20%,90%{opacity:.75}100%{opacity:0}}
+@keyframes m-coy{0%{transform:none}16%{transform:rotate(-7deg)}30%{transform:rotate(6deg)}44%,54%{transform:rotate(-3deg) scale(.98,1.02)}64%{transform:rotate(5deg) scale(1.03,.99)}100%{transform:none}}
+@keyframes m-big{0%,100%{transform:none}14%,92%{transform:scale(1.14)}}
+@keyframes m-adore{0%,100%{transform:none}14%,92%{transform:translateY(-.5px) scale(1.12,1.2)}}
+@keyframes m-flutter{0%,20%,27%,34%,100%{transform:scaleY(0)}23%,30%{transform:scaleY(1.3)}48%,56%{transform:scaleY(.8)}64%{transform:scaleY(0)}}
+@keyframes m-blow{0%,34%{transform:none}46%,55%{transform:rotate(112deg)}66%,82%{transform:rotate(-62deg)}100%{transform:none}}
+@keyframes m-pucker{0%,42%{opacity:0;transform:scale(.6)}46%,70%{opacity:1;transform:scale(.62)}76%,100%{opacity:0;transform:scale(.6)}}
+@keyframes m-unsmile{0%,42%{opacity:1}46%,70%{opacity:0}76%,100%{opacity:1}}
+@keyframes m-heart{0%,56%{opacity:0;transform:translate(-6px,8px) scale(.2)}60%{opacity:1}75%{transform:translate(8px,-12px) scale(1) rotate(10deg)}88%{opacity:1;transform:translate(3px,-27px) scale(1.5) rotate(-8deg)}100%{opacity:0;transform:translate(9px,-40px) scale(1.9) rotate(6deg)}}
+
+/* Upside down on its hands. */
+.m-hand{opacity:0}.m-hand path{fill:none;stroke:#4354DB;stroke-width:5;stroke-linecap:round}.m-hand circle{fill:#4354DB}
+.monster:is([data-state=flip],[data-state=hands],[data-state=unflip]) .m-hand{opacity:1}
+.monster:is([data-state=flip],[data-state=hands],[data-state=unflip]) .m-arm{opacity:0}
+.monster[data-state=flip] .m-all{animation:m-over .62s ease-in-out both}.monster[data-state=unflip] .m-all{animation:m-over .52s ease-in-out both reverse}
+.monster:is([data-state=flip],[data-state=unflip],[data-state=hands]) .m-all{transform-origin:32px 27.75px}
+.monster[data-state=hands] .m-all{animation:m-teeter .9s ease-in-out infinite alternate}
+.monster[data-state=hands] .m-hand-a{animation:m-paw .6s ease-in-out infinite;transform-origin:14px 35px}.monster[data-state=hands] .m-hand-b{animation:m-paw .6s ease-in-out -.3s infinite;transform-origin:50px 35px}
+.monster[data-state=hands] .m-leg-a{animation:m-dangle .8s ease-in-out infinite alternate}.monster[data-state=hands] .m-leg-b{animation:m-dangle .8s ease-in-out -.5s infinite alternate-reverse}
+.monster[data-state=hands] .m-cheeks{opacity:.7}.monster[data-state=hands] .m-pupils{transform:translateY(-1.5px)}
+@keyframes m-over{0%{transform:scaleX(var(--face,1))}25%{transform:scaleX(var(--face,1)) translateY(5px) rotate(-12deg) scaleY(.92)}70%{transform:scaleX(var(--face,1)) translateY(-9px) rotate(130deg)}100%{transform:scaleX(var(--face,1)) rotate(180deg)}}
+@keyframes m-teeter{from{transform:scaleX(var(--face,1)) rotate(174deg)}to{transform:scaleX(var(--face,1)) rotate(187deg)}}
+@keyframes m-paw{0%,50%,100%{transform:none}75%{transform:scaleY(.84) rotate(5deg)}}
+@keyframes m-dangle{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+
+/* Away from the mouse. */
+.monster[data-state=flee] .m-leg{animation-duration:.17s}.monster[data-state=flee] .m-body{animation-duration:.09s}
+.monster[data-state=flee] .m-arm-a{animation:m-flail-a .13s linear infinite alternate}.monster[data-state=flee] .m-arm-b{animation:m-flail-b .12s linear infinite alternate}
+.monster[data-state=flee] :is(.m-smile,.m-tooth){opacity:0}.monster[data-state=flee] .m-shout{opacity:1}.monster[data-state=flee] .m-lids{animation:none}
+.monster[data-state=flee] .m-sweat{animation:m-sweat .4s ease-out infinite}.monster[data-state=flee] .m-pupils{transform:translate(-2.5px,0)}
+
+/* Hook and rope. */
+.monster-rope{position:absolute;top:0;left:0;width:0;transform-origin:0 0}
+.monster-rope::before{content:"";position:absolute;inset:0 auto 0 -1.5px;width:3px;border-radius:2px;background:repeating-linear-gradient(160deg,#B98A55 0 4px,#8A6238 4px 7px)}
+.monster-rope svg{position:absolute;left:-12px;top:-10px;fill:none;stroke:#6B7280;stroke-width:3;stroke-linecap:round}
+.monster[data-state=throw] .m-arm-b{animation:m-lasso .33s linear infinite}
+.monster[data-state=throw] .m-body{animation:m-shake .16s linear infinite alternate}
+.monster:is([data-state=throw],[data-state=cast],[data-state=climb]) .m-pupils{transform:translate(1.5px,-3.5px)}
+.monster[data-state=cast] .m-arm-b{transform:rotate(-135deg)}.monster[data-state=cast] .m-body{transform:rotate(6deg) scale(.97,1.04)}
+@keyframes m-lasso{0%{transform:rotate(-120deg)}50%{transform:rotate(-165deg)}100%{transform:rotate(-120deg)}}
+.monster[data-state=climb] .m-arm-a{animation:m-pull-a .6s ease-in-out infinite alternate}.monster[data-state=climb] .m-arm-b{animation:m-pull-b .6s ease-in-out infinite alternate}
+.monster[data-state=climb] .m-leg-a{animation:m-cling .6s ease-in-out infinite alternate}.monster[data-state=climb] .m-leg-b{animation:m-cling .6s ease-in-out infinite alternate-reverse}
+.monster[data-state=climb] .m-body{animation:m-heave .3s ease-in-out infinite alternate}
+@keyframes m-pull-a{from{transform:rotate(168deg) scaleY(1.25)}to{transform:rotate(128deg)}}
+@keyframes m-pull-b{from{transform:rotate(-128deg)}to{transform:rotate(-168deg) scaleY(1.25)}}
+@keyframes m-cling{from{transform:translate(1px,-4px) rotate(-8deg)}to{transform:translateY(1px) rotate(5deg)}}
+@keyframes m-heave{from{transform:scale(1.02,.97)}to{transform:scale(.97,1.05)}}
+
+/* The biplane. */
+.monster-plane{position:fixed;top:0;left:0;width:190px;height:130px;transform:translateX(-400px);transform-origin:50% 60%;will-change:transform}
+.monster-plane>svg{position:absolute;inset:0;overflow:visible}
+.monster-plane .monster{left:68px;top:88px}.monster-plane .monster svg{pointer-events:none;filter:none}
+.monster-plane .m-arm-b{opacity:0}.p-fist{fill:none;stroke-linecap:round;transform-box:view-box;transform-origin:82px 70px;animation:p-fist .19s ease-in-out infinite alternate}@keyframes p-fist{from{transform:rotate(-13deg)}to{transform:rotate(9deg) translateY(-3px)}}
+.monster-plane .m-goggles{opacity:1}.monster-plane .m-leg{opacity:0}
+.monster-words i{display:block;font-style:normal;transform:scaleX(var(--way,1))}
+.p-body{fill:#E5533D;stroke:#12161C;stroke-width:1.5;stroke-linejoin:round}.p-wing{fill:#FFC95C;stroke:#12161C;stroke-width:1.5}.p-strut{fill:none;stroke:#7A4B26;stroke-width:2.5}
+.p-wheel{fill:#2A2F3A}.p-scarf{fill:#FFF;stroke:#C9CDD4;animation:p-scarf .35s ease-in-out infinite alternate;transform-origin:58px 66px;transform-box:view-box}
+.p-prop{fill:rgba(90,60,30,.55);animation:p-prop .09s linear infinite alternate;transform-origin:171px 82px;transform-box:view-box}
+.p-smoke circle{fill:#A9AFB8;animation:p-smoke 1.1s linear infinite both;transform-box:fill-box;transform-origin:center}
+.p-smoke circle:nth-child(2){animation-delay:.28s}.p-smoke circle:nth-child(3){animation-delay:.55s}.p-smoke circle:nth-child(4){animation-delay:.82s}
+@keyframes p-scarf{from{transform:rotate(-7deg) scaleY(.85)}to{transform:rotate(8deg) scaleY(1.15)}}
+@keyframes p-prop{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+@keyframes p-smoke{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:translate(-120px,-22px) scale(3)}}
+/* A film gives way: the worried look, and the hole it leaves (break.js). */
+.monster[data-state=uhoh] .m-sweat{opacity:1;animation:m-sweat .5s ease-out infinite}
+.monster[data-state=uhoh] .m-pupils{transform:translateY(2.6px)}
+.monster[data-state=uhoh] :is(.m-smile,.m-tooth){opacity:0}.monster[data-state=uhoh] .m-shout{opacity:1;transform:scale(.6);transform-origin:32px 38px}
+.monster[data-state=uhoh] .m-body{animation:m-teeter-small .18s ease-in-out infinite alternate}
+@keyframes m-teeter-small{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.monster-q{display:none;position:absolute;left:4px;bottom:62px;font:800 24px/1 system-ui,sans-serif;color:#2B45E0;transform:scaleX(var(--face,1))}
+.monster-hole{position:absolute;pointer-events:none}
+.monster-hole canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 0 1px #000)}
+.monster-cracks{position:absolute;overflow:visible;fill:none;stroke:var(--ink,#12161C);stroke-linejoin:round;stroke-linecap:round;opacity:.7}
+.monster-rim{stroke-width:2.2;opacity:.9;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+.monster-spark{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#FFE680;box-shadow:0 0 6px 2px #FFB238}
+/* Costumes: one at a time, kept across pages. */
+.m-wear{display:none}
+.monster:is([data-wear=santa]) .m-santa,.monster[data-wear=shades] .m-shades,.monster[data-wear=party] .m-party,.monster[data-wear=crown] .m-crown,.monster[data-wear=bowtie] .m-bowtie,.monster[data-wear=scarf] .m-scarf{display:inline}
+.monster[data-state=dress] .m-puff{opacity:1}
+.monster[data-state=dress] .m-puff circle{animation:m-puff .9s ease-out both;transform-box:fill-box;transform-origin:center}
+.monster[data-state=dress] .m-all{animation:m-twirl .9s ease-in-out both}
+@keyframes m-twirl{0%{transform:scaleX(var(--face,1))}25%{transform:scaleX(calc(var(--face,1)*-.2)) translateY(-6px)}50%{transform:scaleX(calc(var(--face,1)*-1)) translateY(-8px)}75%{transform:scaleX(calc(var(--face,1)*.2)) translateY(-4px)}100%{transform:scaleX(var(--face,1))}}
+
+/* Three more walks: on tiptoe, a march with high knees, and a moonwalk (it faces back the way it came). */
+.monster[data-state=walk][data-gait=tiptoe] .m-all{animation:m-tiptoe .5s ease-in-out infinite alternate}
+.monster[data-state=walk][data-gait=tiptoe] .m-leg-a{animation:m-tip .5s ease-in-out infinite}.monster[data-state=walk][data-gait=tiptoe] .m-leg-b{animation:m-tip .5s ease-in-out -.25s infinite}
+.monster[data-state=walk][data-gait=tiptoe] .m-arm-a{animation:none;transform:rotate(105deg)}.monster[data-state=walk][data-gait=tiptoe] .m-arm-b{animation:none;transform:rotate(-105deg)}
+.monster[data-state=walk][data-gait=tiptoe] .m-pupils{transform:translateX(-2.5px)}
+.monster[data-state=walk][data-gait=tiptoe] .m-body{animation:m-sneak 1s ease-in-out infinite alternate}
+@keyframes m-tiptoe{from{transform:scaleX(var(--face,1)) translateY(-3px)}to{transform:scaleX(var(--face,1)) translateY(-5px)}}
+@keyframes m-tip{0%,100%{transform:translateX(2px)}50%{transform:translate(-2px,-3px)}}
+@keyframes m-sneak{from{transform:rotate(-4deg)}to{transform:rotate(-7deg) translateY(1px)}}
+.monster[data-state=walk][data-gait=march] .m-leg-a{animation:m-knee .5s linear infinite}.monster[data-state=walk][data-gait=march] .m-leg-b{animation:m-knee .5s linear -.25s infinite}
+.monster[data-state=walk][data-gait=march] .m-arm-a{animation:m-pump .5s ease-in-out infinite alternate}.monster[data-state=walk][data-gait=march] .m-arm-b{animation:m-pump .5s ease-in-out infinite alternate-reverse}
+.monster[data-state=walk][data-gait=march] .m-body{animation:m-bob .25s ease-in-out infinite alternate}
+.monster[data-state=walk][data-gait=march] .m-pupils{transform:translate(1.5px,-1.5px)}
+@keyframes m-knee{0%{transform:none}25%{transform:translate(1px,-9px)}50%,100%{transform:none}}
+@keyframes m-pump{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+.monster[data-state=walk][data-gait=moon] .m-all{transform:scaleX(calc(var(--face,1)*-1))}
+.monster[data-state=walk][data-gait=moon] .m-leg-a{animation:m-glide .7s ease-in-out infinite}.monster[data-state=walk][data-gait=moon] .m-leg-b{animation:m-glide .7s ease-in-out -.35s infinite}
+.monster[data-state=walk][data-gait=moon] .m-body{animation:m-breathe .35s ease-in-out infinite alternate}
+.monster[data-state=walk][data-gait=moon] .m-arm-a{animation:none;transform:rotate(25deg)}.monster[data-state=walk][data-gait=moon] .m-arm-b{animation:none;transform:rotate(-60deg)}
+.monster[data-state=walk][data-gait=moon] .m-pupils{transform:translateX(-2px)}
+@keyframes m-glide{0%{transform:translate(4px,-3px)}45%{transform:translate(4px,0)}100%{transform:translate(-5px,0)}}
+
+/* Gestures. */
+.monster[data-state=dance] .m-all{animation:m-dance .45s ease-in-out infinite alternate}
+.monster[data-state=dance] .m-arm-a{animation:m-dance-a .45s ease-in-out infinite alternate}.monster[data-state=dance] .m-arm-b{animation:m-dance-b .45s ease-in-out infinite alternate}
+.monster[data-state=dance] .m-leg-a{animation:m-tip .45s ease-in-out infinite}.monster[data-state=dance] .m-leg-b{animation:m-tip .45s ease-in-out -.22s infinite}
+.monster[data-state=dance] .m-shut{opacity:1}.monster[data-state=dance] .m-white,.monster[data-state=dance] .m-pupils{opacity:0}.monster[data-state=dance] .m-cheeks{opacity:.5}
+@keyframes m-dance{from{transform:scaleX(var(--face,1)) rotate(-8deg) translateY(-2px)}to{transform:scaleX(var(--face,1)) rotate(8deg)}}
+@keyframes m-dance-a{from{transform:rotate(150deg)}to{transform:rotate(60deg)}}
+@keyframes m-dance-b{from{transform:rotate(-60deg)}to{transform:rotate(-150deg)}}
+.monster[data-state=bow] .m-body{animation:m-bow 1.9s ease-in-out both}
+.monster[data-state=bow] .m-arm-a{animation:m-bow-arm 1.9s ease-in-out both}
+@keyframes m-bow{0%,100%{transform:none}30%,70%{transform:rotate(32deg) translateY(2px)}}
+@keyframes m-bow-arm{0%,100%{transform:none}30%,70%{transform:rotate(-60deg)}}
+.monster[data-state=sneeze] .m-body{animation:m-sneeze 2.3s ease-in both}
+.monster[data-state=sneeze] .m-shut{animation:m-shut-now 2.3s both}
+.monster[data-state=sneeze] .m-eyes{animation:m-shut-eyes 2.3s both}
+.monster[data-state=sneeze] .m-shout{animation:m-achoo 2.3s both;transform-origin:32px 38px}
+.monster[data-state=sneeze] .m-dust{animation:m-spray 2.3s ease-out both}
+@keyframes m-sneeze{0%{transform:none}50%{transform:rotate(-10deg) translateY(-1px)}62%{transform:rotate(-14deg)}70%{transform:rotate(14deg) translateY(2px)}82%{transform:rotate(9deg)}100%{transform:none}}
+@keyframes m-shut-now{0%,40%{opacity:0}48%,82%{opacity:1}90%,100%{opacity:0}}
+@keyframes m-shut-eyes{0%,40%{opacity:1}48%,82%{opacity:0}90%,100%{opacity:1}}
+@keyframes m-achoo{0%,20%{opacity:0;transform:scale(.4)}45%,64%{opacity:1;transform:scale(.7)}70%,78%{opacity:1;transform:scale(1.2)}88%,100%{opacity:0}}
+@keyframes m-spray{0%,68%{opacity:0;transform:none}72%{opacity:.9;transform:translateX(6px)}100%{opacity:0;transform:translate(16px,-4px) scale(1.4)}}
+.monster[data-state=flex] .m-arm-a{animation:m-flex-a .6s ease-in-out infinite alternate}.monster[data-state=flex] .m-arm-b{animation:m-flex-b .6s ease-in-out infinite alternate}
+.monster[data-state=flex] .m-body{animation:m-puffup .6s ease-in-out infinite alternate}
+.monster[data-state=flex] .m-brows{opacity:1;transform:translateY(-3px) scaleY(-.5);transform-origin:32px 19px}
+@keyframes m-flex-a{from{transform:rotate(95deg)}to{transform:rotate(125deg)}}
+@keyframes m-flex-b{from{transform:rotate(-95deg)}to{transform:rotate(-125deg)}}
+@keyframes m-puffup{from{transform:none}to{transform:scale(1.06,1.03)}}
+.monster[data-state=scratch] .m-arm-b{animation:m-scratch .18s ease-in-out infinite alternate}
+.monster[data-state=scratch] .m-pupils{transform:translate(2px,-3px)}
+.monster[data-state=scratch] :is(.m-smile,.m-tooth){opacity:0}.monster[data-state=scratch] .m-flat{opacity:1}
+.monster[data-state=scratch] .monster-q{display:block;animation:m-words .3s .5s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes m-scratch{from{transform:rotate(-140deg)}to{transform:rotate(-158deg)}}
+/* The swing, and the bounce trick (swing.js). */
+.monster-swing{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.s-rope{fill:none;stroke:#8A5A34;stroke-width:2;stroke-linecap:round}.s-seat{stroke:#B4541A;stroke-width:6;stroke-linecap:round}.s-knots{stroke:#5A3A22;stroke-width:3;stroke-linecap:round}
+.monster[data-state=tie] .m-all{transform:scaleX(var(--face,1)) translateY(6px) scaleY(.86)}
+.monster[data-state=tie] .m-arm-a{animation:m-knot .22s ease-in-out infinite alternate}.monster[data-state=tie] .m-arm-b{animation:m-knot .22s ease-in-out -.11s infinite alternate}
+.monster[data-state=tie] .m-pupils{transform:translateY(3px)}
+@keyframes m-knot{from{transform:rotate(-20deg)}to{transform:rotate(-55deg)}}
+.monster[data-state=swing] .m-arm-a{transform:rotate(150deg)}.monster[data-state=swing] .m-arm-b{transform:rotate(-150deg)}
+.monster[data-state=swing] .m-leg{transform:rotate(-70deg) translateX(-2px);transform-origin:32px 46px}
+.monster[data-state=swing] .m-all{transform:scaleX(var(--face,1)) translateY(8px)}
+.monster[data-state=swing] .m-cheeks{opacity:.5}
+.monster:is([data-state=hang],[data-state=grip]) .m-arm-a{transform:rotate(165deg)}.monster:is([data-state=hang],[data-state=grip]) .m-arm-b{transform:rotate(-165deg)}
+.monster:is([data-state=hang],[data-state=grip]) .m-leg-a{animation:m-kick .25s ease-in-out infinite alternate}.monster:is([data-state=hang],[data-state=grip]) .m-leg-b{animation:m-kick .25s ease-in-out -.12s infinite alternate}
+.monster:is([data-state=hang],[data-state=grip]) .m-sweat{opacity:1;animation:m-sweat .5s ease-out infinite}
+.monster[data-state=hang] .m-eyes{transform:scale(1.15);transform-origin:32px 26px}.monster[data-state=hang] .m-pupils{transform:translateY(-3px)}
+.monster:is([data-state=hang],[data-state=grip]) :is(.m-smile,.m-tooth){opacity:0}.monster:is([data-state=hang],[data-state=grip]) .m-shout{opacity:1}
+@keyframes m-kick{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.monster[data-state=relief] .m-shut{opacity:1}.monster[data-state=relief] :is(.m-white,.m-pupils){opacity:0}
+.monster[data-state=relief] .m-body{animation:m-sigh 1.6s ease-in-out both}
+.monster[data-state=relief] .m-arm-b{animation:m-wipe 1.6s ease-in-out both}
+.monster[data-state=relief] .m-sweat{opacity:.8}
+@keyframes m-sigh{0%{transform:none}35%{transform:scale(1.07,1.05)}100%{transform:scale(.97,.95) translateY(2px)}}
+@keyframes m-wipe{0%,100%{transform:none}30%,70%{transform:rotate(-140deg)}50%{transform:rotate(-125deg)}}
+.monster[data-state=thanks] .m-arm-a{transform:rotate(70deg)}.monster[data-state=thanks] .m-arm-b{transform:rotate(-70deg)}
+.monster[data-state=thanks] .m-body{animation:m-bow 2.2s ease-in-out both}
+.monster[data-state=thanks] .m-cheeks{opacity:.7}.monster[data-state=thanks] .m-heart{animation:m-love 2.2s ease-out both}
+.monster[data-state=boing] .m-all{transform:scaleX(var(--face,1)) scale(1.12,.82)}
+.monster svg{transform:rotate(var(--spin,0deg));transform-origin:28px 30px}
+.monster[data-state=flip-air] .m-leg{transform:translateY(-6px)}.monster[data-state=flip-air] .m-arm-a{transform:rotate(60deg)}.monster[data-state=flip-air] .m-arm-b{transform:rotate(-60deg)}
+.monster[data-state=pose] .m-arm-a{animation:m-ta-da 2s ease-out both}.monster[data-state=pose] .m-arm-b{animation:m-ta-da-b 2s ease-out both}
+.monster[data-state=pose] .m-wink{opacity:1}.monster[data-state=pose] .m-wink-lid{opacity:1}
+.monster[data-state=pose] .m-cheeks{opacity:.5}
+@keyframes m-ta-da{0%{transform:none}20%,80%{transform:rotate(130deg)}100%{transform:none}}
+@keyframes m-ta-da-b{0%,30%{transform:none}45%,85%{transform:rotate(-40deg)}100%{transform:none}}
+.monster-thud{position:absolute;width:0;height:0;pointer-events:none}.monster-thud i{position:absolute;left:0;bottom:0;width:18px;height:18px;border-radius:50%;background:#C9CDD3}
+.m-wink,.m-wink-lid{opacity:0}.m-wink-lid{fill:#5B6CF6}.m-wink{fill:none;stroke:#12161C;stroke-width:2.4;stroke-linecap:round}
+.monster-crumb{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;box-sizing:border-box;border:1px solid;border-radius:1px;pointer-events:none}
+.monster[data-state=munch] .m-shout{animation:m-chomp .25s ease-in-out infinite alternate;transform-origin:32px 38px}
+.monster[data-state=munch] :is(.m-smile,.m-tooth){opacity:0}
+.monster[data-state=munch] .m-shut{opacity:1}.monster[data-state=munch] :is(.m-white,.m-pupils){opacity:0}
+.monster[data-state=munch] .m-cheeks{opacity:.6}
+.monster[data-state=munch] .m-arm-a{transform:rotate(80deg)}.monster[data-state=munch] .m-arm-b{transform:rotate(-80deg)}
+.monster[data-state=munch] .m-body{animation:m-chew .25s ease-in-out infinite alternate}
+@keyframes m-chomp{from{opacity:1;transform:scale(.9,.5)}to{opacity:1;transform:scale(.6,.15)}}
+@keyframes m-chew{to{transform:scale(1.03,.97)}}
+.monster[data-state=full] .m-arm-a{animation:m-pat .3s ease-in-out infinite alternate}
+.monster[data-state=full] .m-body{transform:scale(1.07,1)}
+.monster[data-state=full] .m-cheeks{opacity:.5}.monster[data-state=full] .m-shut{opacity:1}.monster[data-state=full] :is(.m-white,.m-pupils){opacity:0}
+@keyframes m-pat{from{transform:rotate(40deg)}to{transform:rotate(60deg)}}
+.m-coil{opacity:0}
+.monster[data-state=fetch-coil] .m-coil{animation:m-out 1.3s ease-in-out both;transform-origin:32px 48px}
+.monster[data-state=fetch-coil] .m-arm-b{animation:m-reach 1.3s ease-in-out both}
+@keyframes m-reach{0%,100%{transform:none}35%,55%{transform:rotate(-150deg)}}
+.monster[data-state=tie] .m-coil{opacity:1;transform:translate(-6px,6px) scale(.8);transform-origin:32px 48px}
+.monster[data-state=lower] .m-all{transform:scaleX(var(--face,1)) translateY(5px) scaleY(.9)}
+.monster[data-state=lower] .m-arm-a{animation:m-haul .5s ease-in-out infinite alternate}.monster[data-state=lower] .m-arm-b{animation:m-haul .5s ease-in-out -.25s infinite alternate}
+.monster[data-state=lower] .m-pupils{transform:translate(2px,3px)}
+@keyframes m-haul{from{transform:rotate(-30deg)}to{transform:rotate(-80deg)}}
+.monster-swing.s-bare .s-seat{opacity:0}
+.monster-patch{position:absolute;pointer-events:none}
+.monster-tape{position:absolute;height:22px;transform:translate(-50%,-50%) rotate(var(--turn));background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08)),#AEB4BB;opacity:.88;box-shadow:0 1px 2px rgba(0,0,0,.25);
+  clip-path:polygon(0 8%,3% 0,6% 10%,9% 2%,91% 0,94% 9%,97% 1%,100% 10%,100% 92%,97% 100%,94% 90%,91% 98%,9% 100%,6% 91%,3% 99%,0 90%)}
+.monster-nail{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E6E9ED 0 18%,#8A929C 45%,#4B525B 100%);box-shadow:0 1px 1.5px rgba(0,0,0,.45)}
+.monster-nail::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:1.2px;margin:-.6px 0 0 -3px;background:rgba(40,44,50,.7);transform:rotate(var(--turn))}
+@media print{.monster-layer{display:none}}
+
+/* It goes for good: it flickers out of existence. */
+.monster.m-gone{animation:m-gone .9s steps(6,end) forwards}
+@keyframes m-gone{0%{opacity:1;filter:none}30%{opacity:.2}45%{opacity:.9;filter:hue-rotate(160deg) blur(1px)}60%{opacity:0}75%{opacity:.6;filter:hue-rotate(-90deg) contrast(2)}100%{opacity:0}}
+
+/* The falling copy of a broken panel lies above its hole and below the monster. */
+.monster-hole{z-index:1}.monster-piece{z-index:2;pointer-events:none}
+
+/* The cookie in both hands (cookie.js), in the drawing's units. Both arms hold it from the sides wherever it goes: kneeling down to
+   take it off the button, held up high to be seen, carried, and at the mouth while it eats. */
+.m-cookie{transform-origin:32px 46px;transition:transform .3s ease}
+.monster[data-carry] .m-arm-a{animation:none;transform:rotate(-55deg)}
+.monster[data-carry] .m-arm-b{animation:none;transform:rotate(55deg)}
+.monster[data-carry][data-state=grab] .m-body{animation:m-kneel 1s ease-in-out both;transform-origin:32px 62px}
+.monster[data-carry][data-state=grab] .m-arm-a{animation:m-take-a 1s ease-in-out both}
+.monster[data-carry][data-state=grab] .m-arm-b{animation:m-take-b 1s ease-in-out both}
+.monster[data-carry][data-state=grab] .m-cookie{animation:m-lift 1s ease-in-out both}
+@keyframes m-kneel{0%,100%{transform:none}30%,48%{transform:translateY(16px) scaleY(.66)}}
+@keyframes m-take-a{0%{transform:none}28%{transform:rotate(-10deg)}38%,100%{transform:rotate(-55deg)}}
+@keyframes m-take-b{0%{transform:none}28%{transform:rotate(10deg)}38%,100%{transform:rotate(55deg)}}
+@keyframes m-lift{0%,37%{opacity:0;transform:translateY(24px) scale(1.14,1.73)}38%,48%{opacity:1;transform:translateY(24px) scale(1.14,1.73)}100%{opacity:1;transform:none}}
+.monster[data-carry][data-state=show] .m-arm-a{transform:rotate(-50deg)}
+.monster[data-carry][data-state=show] .m-arm-b{transform:rotate(50deg)}
+.monster[data-carry][data-state=show] .m-cookie{animation:m-present 1.7s ease-in-out both}
+@keyframes m-present{0%{transform:none}25%{transform:translateY(-5px) scale(1.12) rotate(-8deg)}45%{transform:translateY(-3px) scale(1.1) rotate(7deg)}65%{transform:translateY(-5px) scale(1.12) rotate(-5deg)}85%,100%{transform:translateY(-3px) scale(1.1)}}
+.monster[data-carry][data-state=show] :is(.m-smile,.m-tooth){opacity:1}
+.monster[data-carry=eating][data-state=munch] .m-arm-a{transform:rotate(-68deg)}
+.monster[data-carry=eating][data-state=munch] .m-arm-b{transform:rotate(68deg)}
+.monster[data-carry=eating][data-state=munch] .m-cookie{transform:translateY(-6px) scale(.9)}
+
+/* With the page (content.js): a shoulder to a word, a tug at a list, a drum solo, a press on the light switch, and the dark. */
+.monster[data-state=push] .m-arm-a{transform:rotate(-75deg)}.monster[data-state=push] .m-arm-b{transform:rotate(75deg)}
+.monster[data-state=push] .m-body{animation:m-chew .3s ease-in-out infinite alternate}
+.monster[data-state=pull] .m-arm-a{transform:rotate(-110deg)}.monster[data-state=pull] .m-arm-b{transform:rotate(110deg)}
+.monster[data-state=pull] .m-leg-a{transform:rotate(14deg)}.monster[data-state=pull] .m-leg-b{transform:rotate(-8deg)}
+.monster[data-state=drum] .m-arm-a{animation:m-drum .14s ease-in-out infinite alternate}
+.monster[data-state=drum] .m-arm-b{animation:m-drum .14s ease-in-out -.07s infinite alternate-reverse}
+@keyframes m-drum{from{transform:rotate(-55deg)}to{transform:rotate(15deg)}}
+.monster[data-state=click] .m-leg-b{animation:m-press .4s ease-in-out both;transform-origin:32px 46px}
+@keyframes m-press{40%{transform:translateY(-5px)}70%{transform:translateY(2px)}}
+.monster-shade{position:fixed;inset:0;z-index:2;pointer-events:none;background:rgba(6,8,12,.66);opacity:0}
+.monster-shadow{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 100%;filter:brightness(0) blur(1.5px);opacity:0}
+.monster-shadow svg{display:block}
+/* The kick: the front leg swings back, then through, the arms out for balance, the body leaning back. */
+.monster[data-state=kick] .m-leg-b{animation:m-kick 1.1s cubic-bezier(.4,0,.2,1) both}
+.monster[data-state=kick] .m-body{animation:m-kick-body 1.1s ease-in-out both}
+.monster[data-state=kick] .m-arm-a{animation:m-kick-a 1.1s ease-in-out both}.monster[data-state=kick] .m-arm-b{animation:m-kick-b 1.1s ease-in-out both}
+.monster[data-state=kick] .m-pupils{transform:translate(2px,1.5px)}
+@keyframes m-kick{0%{transform:none}24%{transform:rotate(28deg)}30%{transform:rotate(-72deg)}46%{transform:rotate(-64deg)}70%,100%{transform:none}}
+@keyframes m-kick-body{0%,100%{transform:none}24%{transform:rotate(4deg) translateX(1px)}32%,48%{transform:rotate(-7deg) translateX(-1.5px)}}
+@keyframes m-kick-a{0%,100%{transform:none}30%,55%{transform:rotate(70deg)}}
+@keyframes m-kick-b{0%,100%{transform:none}24%{transform:rotate(30deg)}32%,55%{transform:rotate(-80deg)}}
+/* Moods after a sulk: a scowl, then a pout, then a sigh while the frown melts away and the smile comes back, all fading gently. */
+.monster[data-mood] :is(.m-brows,.m-smile,.m-tooth,.m-flat,.m-grim){transition:opacity 1.4s ease-in-out,transform 1.4s ease-in-out}
+.monster[data-mood=cross] .m-brows{opacity:.9}.monster[data-mood=cross] :is(.m-smile,.m-tooth){opacity:0}.monster[data-mood=cross] .m-grim{opacity:1}
+.monster[data-mood=sulky] .m-brows{opacity:.45;transform:translateY(-1px)}.monster[data-mood=sulky] :is(.m-smile,.m-tooth){opacity:0}.monster[data-mood=sulky] .m-flat{opacity:1}
+.monster[data-mood=easy] .m-brows{opacity:0;transform:translateY(-2px)}
+.monster[data-state=sigh] .m-body{animation:m-sigh 2s ease-in-out both}
+.monster[data-state=sigh] .m-lids{animation:m-sigh-lids 2s ease-in-out both}
+.monster[data-state=sigh] .m-arm-a{animation:m-sigh-a 2s ease-in-out both}.monster[data-state=sigh] .m-arm-b{animation:m-sigh-b 2s ease-in-out both}
+.monster[data-state=sigh] .m-pupils{transform:translateY(-1.5px)}
+@keyframes m-sigh{0%,100%{transform:none}38%{transform:translateY(-1.8px) scale(1.04,1.06)}72%{transform:translateY(1.2px) scale(1.03,.95)}}
+@keyframes m-sigh-lids{0%,40%,100%{transform:scaleY(0)}62%,80%{transform:scaleY(1.05)}}
+@keyframes m-sigh-a{0%,100%{transform:none}38%{transform:rotate(-14deg)}72%{transform:rotate(10deg)}}
+@keyframes m-sigh-b{0%,100%{transform:none}38%{transform:rotate(14deg)}72%{transform:rotate(-10deg)}}
+
+/* More natural. Teeter: a look over the edge, arms going round. */
+.monster[data-state=teeter] .m-all{animation:m-edge 1.6s ease-in-out both}
+.monster[data-state=teeter] .m-arm-a{animation:m-mill-a .3s ease-in-out infinite alternate}.monster[data-state=teeter] .m-arm-b{animation:m-mill-b .3s ease-in-out .15s infinite alternate}
+.monster[data-state=teeter] .m-pupils{transform:translate(2px,3.5px)}
+.monster[data-state=teeter] :is(.m-smile,.m-tooth){opacity:0}.monster[data-state=teeter] .m-grim{opacity:1}.monster[data-state=teeter] .m-sweat{opacity:1;animation:m-sweat .6s ease-out infinite}
+@keyframes m-edge{0%{transform:scaleX(var(--face,1))}22%{transform:scaleX(var(--face,1)) rotate(11deg)}34%{transform:scaleX(var(--face,1)) rotate(6deg)}48%{transform:scaleX(var(--face,1)) rotate(13deg)}70%{transform:scaleX(var(--face,1)) translateX(-2px) rotate(-3deg)}100%{transform:scaleX(var(--face,1))}}
+@keyframes m-mill-a{from{transform:rotate(60deg)}to{transform:rotate(170deg)}}
+@keyframes m-mill-b{from{transform:rotate(-60deg)}to{transform:rotate(-170deg)}}
+/* Watching somebody type. */
+.monster[data-state=watch] .m-body{animation:m-breathe 1.3s ease-in-out infinite alternate}
+.monster[data-state=watch] .m-all{transform:scaleX(var(--face,1)) rotate(4deg);transition:transform .4s ease-in-out}
+/* Holding on while the page scrolls fast. */
+.monster[data-state=cling] .m-body{transform:translateY(2px) scale(1.06,.92)}
+.monster[data-state=cling] .m-arm-a{transform:rotate(70deg)}.monster[data-state=cling] .m-arm-b{transform:rotate(-70deg)}
+.monster[data-state=cling] :is(.m-smile,.m-tooth){opacity:0}.monster[data-state=cling] .m-shout{opacity:1}
+/* Its text selected: puzzled. */
+.monster[data-state=puzzled] .m-pupils{transform:translateY(3.5px)}
+.monster[data-state=puzzled] .m-all{transform:scaleX(var(--face,1)) rotate(-6deg);transition:transform .3s ease-out}
+.monster[data-state=puzzled] .monster-q{display:block;animation:m-words .3s .3s cubic-bezier(.3,1.6,.6,1) both}
+/* Poked on a phone: it giggles. */
+.monster[data-state=giggle] .m-body{animation:m-shake .09s linear infinite alternate}
+.monster[data-state=giggle] .m-shut{opacity:1}.monster[data-state=giggle] :is(.m-white,.m-pupils){opacity:0}.monster[data-state=giggle] .m-cheeks{opacity:.8}
+/* The mouse pointer: reaching for it, tugging at it, hanging from it. */
+.monster[data-state=reach] .m-arm-b{transform:rotate(-140deg);transition:transform .35s ease-out}
+.monster[data-state=reach] .m-all{transform:scaleX(var(--face,1)) translateY(-2px) scale(.97,1.05);transition:transform .35s ease-out}
+.monster[data-state=tug] .m-arm-a{transform:rotate(-120deg)}.monster[data-state=tug] .m-arm-b{opacity:0}
+.monster[data-state=tug] .m-hand-b{opacity:1;transform-origin:50px 35px;animation:m-tug .22s ease-in-out infinite alternate}
+.monster[data-state=grip] .m-hand{opacity:1}.monster[data-state=grip] :is(.m-arm-a,.m-arm-b){opacity:0}
+.monster[data-state=grip] .m-hand-a{transform-origin:14px 35px;transform:rotate(32deg)}.monster[data-state=grip] .m-hand-b{transform-origin:50px 35px;transform:rotate(-32deg)}
+.monster[data-state=tug] .m-leg-a{animation:m-kick .3s ease-in-out infinite alternate}
+.monster[data-state=tug] .m-cheeks{opacity:.6}
+@keyframes m-tug{from{transform:rotate(0deg)}to{transform:rotate(14deg)}}
+.monster-pointer,.monster-pointer *{cursor:none!important}
+.monster-pointer-fake{position:absolute;top:0;left:0;width:0;height:0;z-index:6;pointer-events:none}
+.monster-pointer-fake svg{position:absolute;left:0;top:0;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
