@@ -26,6 +26,7 @@ How it works: https://www.cbx-configurator.com/en/little-monster/how-it-works
 - **Store icon:** `chrome/icons/128.png`
 - **Screenshots, in this order:** `1-swing.png`, `2-letter.png`, `3-break.png`, `4-jump.png`
 - **Small promo tile:** `tile-440x280.png`
+- **Marquee promo tile:** `marquee-1400x560.png`
 - **Homepage:** https://www.cbx-configurator.com/en/little-monster
 - **Support:** https://github.com/rovexo/little-monster/issues
 
